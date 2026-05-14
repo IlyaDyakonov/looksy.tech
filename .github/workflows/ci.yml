@@ -29,8 +29,9 @@ jobs:
           set -euo pipefail
           test -f index.html
           test -f Looksy.html
+          test -f styles/looksy.css
           test -f README.md
-          echo "OK: index.html, Looksy.html and README.md are present."
+          echo "OK: index.html, Looksy.html, styles/looksy.css and README.md are present."
 
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
