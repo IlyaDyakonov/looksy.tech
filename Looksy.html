@@ -106,25 +106,25 @@
       <img alt="Look 01" src="assets/look-01.png" />
       <div class="product-label">Tee / 01</div>
       <div class="product-price">€59</div>
-      <button class="btn-tryon"><span class="star">✦</span> Try On</button>
+      <button type="button" class="btn-tryon" data-product-id="look-01" data-product-label="Tee / 01" data-product-price="€59" data-garment-image="assets/look-01.png"><span class="star">✦</span> Try On</button>
     </div>
     <div class="product">
       <img alt="Look 02" src="assets/look-02.png" />
       <div class="product-label">Denim / 02</div>
       <div class="product-price">€129</div>
-      <button class="btn-tryon"><span class="star">✦</span> Try On</button>
+      <button type="button" class="btn-tryon" data-product-id="look-02" data-product-label="Denim / 02" data-product-price="€129" data-garment-image="assets/look-02.png"><span class="star">✦</span> Try On</button>
     </div>
     <div class="product">
       <img alt="Look 03" src="assets/look-03.png" />
       <div class="product-label">Midi Dress / 03</div>
       <div class="product-price">€149</div>
-      <button class="btn-tryon"><span class="star">✦</span> Try On</button>
+      <button type="button" class="btn-tryon" data-product-id="look-03" data-product-label="Midi Dress / 03" data-product-price="€149" data-garment-image="assets/look-03.png"><span class="star">✦</span> Try On</button>
     </div>
     <div class="product">
       <img alt="Look 04" src="assets/look-04.png" />
       <div class="product-label">Asymmetric Set / 04</div>
       <div class="product-price">€189</div>
-      <button class="btn-tryon"><span class="star">✦</span> Try On</button>
+      <button type="button" class="btn-tryon" data-product-id="look-04" data-product-label="Asymmetric Set / 04" data-product-price="€189" data-garment-image="assets/look-04.png"><span class="star">✦</span> Try On</button>
     </div>
   </div>
 </section>
@@ -293,6 +293,35 @@
   <div class="copy">© 2026 Looksy Tech FZCO · Dubai, UAE</div>
 </footer>
 
+<!-- SDK mounts here in production; this dialog mimics widget entry (overlay + focus trap target). -->
+<div id="tryon-modal" class="tryon-modal" hidden aria-hidden="true">
+  <div class="tryon-modal__backdrop" data-tryon-close tabindex="-1"></div>
+  <div
+    class="tryon-modal__dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tryon-modal-title"
+    tabindex="-1"
+  >
+    <button type="button" class="tryon-modal__close" data-tryon-close aria-label="Close try-on">×</button>
+    <h2 id="tryon-modal-title" class="tryon-modal__h">Virtual try-on</h2>
+    <p id="tryon-modal-product" class="tryon-modal__product"></p>
+    <div class="tryon-modal__row">
+      <figure class="tryon-modal__figure">
+        <img id="tryon-modal-garment" alt="" width="200" height="267" decoding="async" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" />
+        <figcaption>Garment passed to SDK</figcaption>
+      </figure>
+      <div class="tryon-modal__sdk-wrap">
+        <div class="tryon-modal__sdk-label">Widget mount (#tryon-sdk-root)</div>
+        <div id="tryon-sdk-root" class="tryon-modal__sdk-root"></div>
+        <p class="tryon-modal__hint">
+          Stub: real flow loads Looksy SDK script, calls <code>init</code> with product + image URLs, then renders upload / result UI inside this node.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
   if (!document.documentElement.classList.contains('anim-on')) return;
@@ -306,5 +335,6 @@
   sections.forEach(function(el){ io.observe(el); });
 })();
 </script>
+<script src="scripts/tryon-stub.js" defer></script>
 </body>
 </html>
